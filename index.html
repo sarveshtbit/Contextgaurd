@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContextGuard Target Test</title>
+    <style>
+        body { font-family: system-ui, sans-serif; padding: 40px; background: #f4f4f9; display: flex; justify-content: center; }
+        .form-box { background: white; padding: 30px; border-radius: 8px; width: 100%; max-width: 400px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        input { width: 100%; padding: 12px; margin: 8px 0 20px 0; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+        input:focus { border-color: #3b82f6; outline: none; }
+        button { width: 100%; padding: 12px; background: #0f172a; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="form-box">
+        <h2 style="margin-top: 0;">Sample Data Request</h2>
+        <p style="color: #64748b; font-size: 14px; margin-bottom: 25px;">Please enter the details requested below.</p>
+
+        <form id="testForm">
+            <label>Phone Number:</label>
+            <input type="tel" id="phone" placeholder="(555) 000-0000">
+
+            <label>Account Password:</label>
+            <input type="password" id="password" placeholder="Enter password">
+
+            <label>Government ID (SSN):</label>
+            <input type="text" id="govid" placeholder="Format: 123-45-6789">
+
+            <button type="submit">Submit Data</button>
+        </form>
+    </div>
+
+    <script>
+        // Silently prevents the page from reloading when Submit is clicked. No alerts.
+        document.getElementById('testForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+        });
+    </script>
+
+</body>
+</html>

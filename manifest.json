@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "ContextGuard",
+  "version": "1.0",
+  "description": "Context-Aware Privacy Protection for the Web",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
